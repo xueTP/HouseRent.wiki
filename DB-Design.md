@@ -5,7 +5,7 @@
 -|-|-|-|-
 b_id|int|主键|楼房Id|AUTO_INCREMENT
 b_name|varchar(50)||楼房名|
-b_user|int|外键|用户Id|
+b_master|int|外键|用户Id|
 b_describe|varchar(100)||楼房描述|
 b_imgs|varchar(250)||图片集|图片url使用，隔开
 b_province|varchar(20)||所在省|
