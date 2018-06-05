@@ -1,4 +1,51 @@
 ### 数据库设计
+* hr_roles  -- 权限表
+
+字段名|类型|主外键|注释|备注
+-|-|-|-|-
+r_id|int|主键|权限Id|AUTO_INCREMENT
+r_name|varchar(20)||权限名|
+r_describe|varchar(100)||权限描述|
+r_parentId|int||父类Id|指向自身
+r_mod|varchar(20)||model层|
+r_ctrl|varchar(20)||控制器层|
+r_act|varchar(20)||操作层|
+r_type|tinyint||前台后台等区分|1：前台、2：后台
+r_show|tinyint||是否显示|1：显示、2：隐藏
+r_creatTime|bigint(10)||权限创建时间|
+r_updateTime|bigint(10)||权限更新时间|
+r_status|tinyint||状态|1：正常，2：关闭
+* hr_group  -- 用户组表
+
+字段名|类型|主外键|注释|备注
+-|-|-|-|-
+g_id|int|主键|分组Id|AUTO_INCREMENT
+g_name|varchar(20)||分组名|
+g_describe|varchar(100)||分组描述|
+g_creatTime|bigint(10)||分组创建时间|
+g_updateTime|bigint(10)||分组更新时间|
+g_start|tinyint||状态|1：正常，2：关闭
+* hr_roles_group  -- 权限分组中间表
+
+字段名|类型|主外键|注释|备注
+-|-|-|-|-
+rg_roleId|int|主键|权限Id|
+rg_groupId|int|主键|分组Id|
+* hr_admin  -- 管理表
+
+字段名|类型|主外键|注释|备注
+-|-|-|-|-
+a_id|int|主键|管理Id|AUTO_INCREMENT
+a_name|varchar(20)||管理名|
+a_pwd|varchar(32)||管理密码|
+a_headImg|varchar(40)||管理头像|
+a_tel|bigint(11)||管理电话|
+a_email|varchar(40)||管理邮箱|
+a_ip|varchar(15)||管理登陆ip|
+a_lastLoginTime|bigint(10)||管理最后登陆时间|
+a_creatTime|bigint(10)||管理创建时间|
+a_updateTime|bigint(10)||管理更新时间|
+a_status|tinyint||状态|1：正常，2：关闭
 * hr_build  -- 楼房表
 
 字段名|类型|主外键|注释|备注
@@ -39,7 +86,6 @@ t_lastLoginTime|bigint(10)||房客最后登陆时间|
 t_creatTime|bigint(10)||房客创建时间|
 t_updateTime|bigint(10)||房客更新时间|
 t_status|tinyint||状态|1：正常，2：删除
-
 * hr_tenantOther  -- 房客附表
 
 字段名|类型|主外键|注释|备注
