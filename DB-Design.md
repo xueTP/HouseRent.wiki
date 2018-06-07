@@ -39,6 +39,7 @@ a_id|int|主键|管理Id|AUTO_INCREMENT
 a_name|varchar(20)||管理名|
 a_pwd|varchar(32)||管理密码|
 a_headImg|varchar(40)||管理头像|
+a_groupId|int|外键|分组Id|
 a_tel|bigint(11)||管理电话|
 a_email|varchar(40)||管理邮箱|
 a_ip|varchar(15)||管理登陆ip|
@@ -78,6 +79,7 @@ h_status|tinyint||状态|1：空房，2：出租，3：预定
 t_id|int|主键|房客Id|
 t_name|varchar(20)||房客用户名|
 t_pwd|varchar(32)||房客密码|
+t_groupId|int|外键|分组Id|
 t_headImg|varchar(40)||房客头像|
 t_tel|bigint(11)||房客电话|
 t_email|varchar(40)||房客邮箱|
